@@ -321,12 +321,16 @@ for (the_celltype in levels(so$celltype_subset)) {
   ## Check for sufficient replicates ##
   # To do any calculations, we need at least 2 pseudobulk groups per contrast.
   # there are plenty in this experiemnt, but with less replicates and rare cell types
-  # it may be neccesary to check and skip certain contrasts. Here woudl be a good 
-  # if (not enouch samples to run test ) {next}
+  # it may be neccesary to check and skip certain contrasts. 
   
   # skip clusters with no samples after filtering
   if( nrow(anno_table.this) < 1 ) {next}
   
+  # And in the case of a simple two group experiment - we can simply check for 2 
+  # More complex designscould be tested separatly within another loop.
+  if (! all(table(anno_table.this$group) >= 2)) {next}
+  if (! all(unique(pseudobulk_anno_table$group) %in% anno_table.this$group)) {next}
+
   
   # Setup objects for limma
   dge <- DGEList(count_matrix.this)
