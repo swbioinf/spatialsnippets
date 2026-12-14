@@ -566,6 +566,43 @@ ggplot(so@meta.data, aes(x=nCount_RNA)) +
   theme_bw()+
   ggtitle(&quot;How many reads per cell?&quot;)</code></pre>
 <p><img src="figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-4-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-4-1">
+Past versions of unnamed-chunk-4-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-4-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/swbioinf/spatialsnippets/blob/2f903c62af389c038ede9fc7451c8954164fbb5d/docs/figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-4-1.png" target="_blank">2f903c6</a>
+</td>
+<td>
+swbioinf
+</td>
+<td>
+2026-11-11
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <pre class="r"><code>so&lt;- so[,so$nCount_RNA &gt;= min_reads_per_cell]</code></pre>
 </div>
 <div id="filter-cells-per-group" class="section level3">
@@ -596,6 +633,43 @@ DT::datatable(celltype_summary_table)</code></pre>
   theme_bw() +
   ggtitle(&quot;How many cells per sample cluster?&quot;)</code></pre>
 <p><img src="figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-6-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-6-1">
+Past versions of unnamed-chunk-6-1.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-6-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/swbioinf/spatialsnippets/blob/2f903c62af389c038ede9fc7451c8954164fbb5d/docs/figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-6-1.png" target="_blank">2f903c6</a>
+</td>
+<td>
+swbioinf
+</td>
+<td>
+2026-11-11
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <p>Record the names of those sample_clusters that contain enough cells
 to be used. Will use this later to filter.</p>
 <pre class="r"><code>celltype_summary_table.passed &lt;- celltype_summary_table[celltype_summary_table$cells &gt;= min_cells_per_samplecluster,]
@@ -752,12 +826,16 @@ for (the_celltype in levels(so$celltype_subset)) {
   ## Check for sufficient replicates ##
   # To do any calculations, we need at least 2 pseudobulk groups per contrast.
   # there are plenty in this experiemnt, but with less replicates and rare cell types
-  # it may be neccesary to check and skip certain contrasts. Here woudl be a good 
-  # if (not enouch samples to run test ) {next}
+  # it may be neccesary to check and skip certain contrasts. 
   
   # skip clusters with no samples after filtering
   if( nrow(anno_table.this) &lt; 1 ) {next}
   
+  # And in the case of a simple two group experiment - we can simply check for 2 
+  # More complex designscould be tested separatly within another loop.
+  if (! all(table(anno_table.this$group) &gt;= 2)) {next}
+  if (! all(unique(pseudobulk_anno_table$group) %in% anno_table.this$group)) {next}
+
   
   # Setup objects for limma
   dge &lt;- DGEList(count_matrix.this)
@@ -873,6 +951,17 @@ Date
 <tbody>
 <tr>
 <td>
+<a href="https://github.com/swbioinf/spatialsnippets/blob/2f903c62af389c038ede9fc7451c8954164fbb5d/docs/figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-16-1.png" target="_blank">2f903c6</a>
+</td>
+<td>
+swbioinf
+</td>
+<td>
+2026-11-11
+</td>
+</tr>
+<tr>
+<td>
 <a href="https://github.com/swbioinf/spatialsnippets/blob/9d56ea97320fbb8b0e7e074fd9837d1e130c4e9b/docs/figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-16-1.png" target="_blank">9d56ea9</a>
 </td>
 <td>
@@ -933,6 +1022,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/swbioinf/spatialsnippets/blob/2f903c62af389c038ede9fc7451c8954164fbb5d/docs/figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-17-1.png" target="_blank">2f903c6</a>
+</td>
+<td>
+swbioinf
+</td>
+<td>
+2026-11-11
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/swbioinf/spatialsnippets/blob/9d56ea97320fbb8b0e7e074fd9837d1e130c4e9b/docs/figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-17-1.png" target="_blank">9d56ea9</a>
@@ -1019,6 +1119,17 @@ Date
 <tbody>
 <tr>
 <td>
+<a href="https://github.com/swbioinf/spatialsnippets/blob/2f903c62af389c038ede9fc7451c8954164fbb5d/docs/figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-18-1.png" target="_blank">2f903c6</a>
+</td>
+<td>
+swbioinf
+</td>
+<td>
+2026-11-11
+</td>
+</tr>
+<tr>
+<td>
 <a href="https://github.com/swbioinf/spatialsnippets/blob/9d56ea97320fbb8b0e7e074fd9837d1e130c4e9b/docs/figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-18-1.png" target="_blank">9d56ea9</a>
 </td>
 <td>
@@ -1056,6 +1167,43 @@ swbioinf
 </div>
 <pre class="r"><code>plot(p2)</code></pre>
 <p><img src="figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-18-2.png" alt="" width="960" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-18-2">
+Past versions of unnamed-chunk-18-2.png
+</button>
+</p>
+<div id="fig-unnamed-chunk-18-2" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/swbioinf/spatialsnippets/blob/2f903c62af389c038ede9fc7451c8954164fbb5d/docs/figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-18-2.png" target="_blank">2f903c6</a>
+</td>
+<td>
+swbioinf
+</td>
+<td>
+2026-11-11
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <p>But it gets difficult to summarise see the changes in either of
 those.</p>
 <p>We can also use the the normalised pseudobulk expression to see how
@@ -1099,6 +1247,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/swbioinf/spatialsnippets/blob/2f903c62af389c038ede9fc7451c8954164fbb5d/docs/figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-19-1.png" target="_blank">2f903c6</a>
+</td>
+<td>
+swbioinf
+</td>
+<td>
+2026-11-11
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/swbioinf/spatialsnippets/blob/9d56ea97320fbb8b0e7e074fd9837d1e130c4e9b/docs/figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-19-1.png" target="_blank">9d56ea9</a>
@@ -1180,6 +1339,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/swbioinf/spatialsnippets/blob/2f903c62af389c038ede9fc7451c8954164fbb5d/docs/figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-20-1.png" target="_blank">2f903c6</a>
+</td>
+<td>
+swbioinf
+</td>
+<td>
+2026-11-11
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/swbioinf/spatialsnippets/blob/45e29911e61123d1d74593f11a4c9894e1ed57a2/docs/figure/e_DEPseudobulkSampleLevel_insitu.Rmd/unnamed-chunk-20-1.png" target="_blank">45e2991</a>
