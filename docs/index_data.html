@@ -358,10 +358,46 @@ Wnt4</a> <span class="citation">(Moreau et al. 2023)</span> : This
 dataset has 4 pools of single cell RNAseq data, total and conditional
 Wnt4 knockouts in E14.5 mouse kidney.</li>
 </ul>
-<!-- ## Downloading example data -->
+<div id="downloading-example-data" class="section level2">
+<h2>Downloading example data</h2>
+<p>There are several version of the reprocessed Garrido-Trigo et al
+2023.<span class="citation">(Garrido-Trigo et al. 2023)</span> dataset
+that can be used for training and exploring thesee methods. Note that
+these objects are for educational purposes only - they do NOT include
+the genuine IBD analysis from <a
+href="https://www.ncbi.nlm.nih.gov/pubmed/37495570"><em>Macrophage and
+neutrophil heterogeneity at single-cell spatial resolution in human
+inflammatory bowel disease</em></a>! Consult the paper and and get data
+from there if your are planning any ‘real’ analysis with it.</p>
+<ul>
+<li>Subsetted dataset, SpatialFeatureExperiment format (biocoductor).
+<strong>Reccomended</strong> for trying out spatial anlysis methods, as
+commands will run much more quickly and will less RAM than the full
+dataset. Includes 5 FOVs across all 9 samples.
+<ul>
+<li><a
+href="https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_midi3group03_sfe.tar.gz"
+class="uri">https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_midi3group03_sfe.tar.gz</a></li>
+</ul></li>
+<li>Full dataset, Seurat format.
+<ul>
+<li><a
+href="https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_seurat_01_loaded_v2.RDS"
+class="uri">https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_seurat_01_loaded_v2.RDS</a></li>
+</ul></li>
+<li>Full dataset, SpatialFeatureExperiment format (biocoductor).
+<ul>
+<li><a
+href="https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_sfe_03_banksyniche.tar.gz"
+class="uri">https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_sfe_03_banksyniche.tar.gz</a></li>
+</ul></li>
+</ul>
+<p>Each of these files may be downloaded using curl or similar, e.g.</p>
+<pre class="sh"><code>curl -O https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_midi3group03_sfe.tar.gz </code></pre>
 <!-- wget https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_midi3group03_sfe.tar.gz  -->
 <!-- wget https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_sfe_03_banksyniche.tar.gz -->
 <!-- wget https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_seurat_01_loaded_v2.RDS -->
+</div>
 <div id="references" class="section level2">
 <h2>References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent"
@@ -401,6 +437,57 @@ alt="biocommons logo" /></a> <a
 href="https://www.griffith.edu.au/research/health/central-facility-genomics"><img
 src="assets/griffith_logo.png" style="width:29.0%"
 alt="griffith logo" /></a></p>
+<br>
+<p>
+<button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
+<span class="glyphicon glyphicon-wrench" aria-hidden="true"></span>
+Session information
+</button>
+</p>
+<div id="workflowr-sessioninfo" class="collapse">
+<pre class="r"><code>sessionInfo()</code></pre>
+<pre><code>R version 4.6.1 (2026-06-24)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 26.04.1 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_AU.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_AU.UTF-8        LC_COLLATE=en_AU.UTF-8    
+ [5] LC_MONETARY=en_AU.UTF-8    LC_MESSAGES=en_AU.UTF-8   
+ [7] LC_PAPER=en_AU.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_AU.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices datasets  utils     methods   base     
+
+other attached packages:
+[1] workflowr_1.7.2
+
+loaded via a namespace (and not attached):
+ [1] jsonlite_2.0.0      compiler_4.6.1      BiocManager_1.30.27
+ [4] renv_1.2.4          promises_1.5.0      Rcpp_1.1.2         
+ [7] stringr_1.6.0       git2r_0.36.2        callr_3.8.0        
+[10] later_1.4.8         jquerylib_0.1.4     yaml_2.3.12        
+[13] fastmap_1.2.0       R6_2.6.1            knitr_1.52         
+[16] tibble_3.3.1        rprojroot_2.1.1     bslib_0.12.0       
+[19] pillar_1.11.1       rlang_1.3.0         cachem_1.1.0       
+[22] stringi_1.8.9       httpuv_1.6.17       xfun_0.61          
+[25] getPass_0.2-4       fs_2.1.0            sass_0.4.10        
+[28] otel_0.2.0          cli_3.6.6           magrittr_2.0.5     
+[31] ps_1.9.3            digest_0.6.39       processx_3.9.0     
+[34] rstudioapi_0.19.0   lifecycle_1.0.5     vctrs_0.7.3        
+[37] evaluate_1.0.5      glue_1.8.1          whisker_0.4.1      
+[40] rmarkdown_2.32      httr_1.4.9          tools_4.6.1        
+[43] pkgconfig_2.0.3     htmltools_0.5.9    </code></pre>
+</div>
 </div>
 
 
