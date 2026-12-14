@@ -23,15 +23,31 @@ These examples assume that the data has been loaded, preprocessed (e.g. QC-ed, U
 
 
 
-<!-- ## Downloading example data -->
+
+## Downloading example data 
+
+There are several version of the reprocessed Garrido-Trigo et al 2023.[@garrido-trigoMacrophageNeutrophilHeterogeneity2023] dataset that can be used for training and exploring thesee methods. Note that these objects are for educational purposes only - they do NOT include the genuine IBD analysis from  [_Macrophage and neutrophil heterogeneity at single-cell spatial resolution in human inflammatory bowel disease_](https://www.ncbi.nlm.nih.gov/pubmed/37495570)! Consult the paper and and get data from there if your are planning any 'real' analysis with it.
+
+
+* Subsetted dataset, SpatialFeatureExperiment format (biocoductor). **Reccomended** for trying out spatial anlysis methods, as commands will run much more quickly and will less RAM than the full dataset. Includes 5 FOVs across all 9 samples. 
+   + https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_midi3group03_sfe.tar.gz 
+* Full dataset, Seurat format.  
+   + https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_seurat_01_loaded_v2.RDS 
+* Full dataset, SpatialFeatureExperiment format (biocoductor).  
+   + https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_sfe_03_banksyniche.tar.gz
+
+
+Each of these files may be downloaded using curl or similar, e.g.
+
+```{sh eval=FALSE}
+curl -O https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_midi3group03_sfe.tar.gz 
+```
+
+
 
 <!-- wget https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_midi3group03_sfe.tar.gz  -->
 <!-- wget https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_sfe_03_banksyniche.tar.gz -->
 <!-- wget https://object-store.rc.nectar.org.au/v1/AUTH_e2a432b1b30e4b55bb6a2e5b8d65fd73/spatial_sampler_data/datasets/GSE234713_CosMx_IBD_seurat_01_loaded_v2.RDS -->
-
-
-
-
 
 ## References
 
